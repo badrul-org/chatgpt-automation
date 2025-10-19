@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT Account Setup</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .btn:disabled:hover {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .status-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .status-text {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .step-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+
+        .step-text {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .error .error-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .error .error-details {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .success {
+            color: #155724;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+
+
+        .code-display {
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .code-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+
+        .instructions {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 14px;
+            color: #1565c0;
+        }
+
+        .instructions i {
+            margin-right: 8px;
+        }
+
+        .debug-info {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 12px;
+            color: #6c757d;
+            font-family: monospace;
+        }
+
+        .retry-button {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 16px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .retry-button:hover {
+            background: #138496;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-user-plus"></i> Account Setup</h1>
+            <p>Please provide your details to complete your ChatGPT subscription setup</p>
+        </div>
+
+        <!-- Initial Email Form -->
+        <div id="emailForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email address" required>
+            </div>
+            <button id="continueSetupBtn" class="btn btn-primary" onclick="startSetup()">
+                <i class="fas fa-arrow-right"></i> Continue Setup
+            </button>
+        </div>
+
+        <!-- Password Form -->
+        <div id="passwordForm" class="hidden">
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+            <div id="loginTypeInfo" class="instructions">
+                <i class="fas fa-lock"></i>
+                <span id="loginTypeText"></span>
+            </div>
+            <button id="submitPasswordBtn" class="btn btn-success" onclick="submitPassword()">
+                <i class="fas fa-arrow-right"></i> Continue
+            </button>
+        </div>
+
+        <!-- Verification Code Form -->
+        <div id="codeForm" class="hidden">
+            <div class="form-group">
+                <label for="verificationCode">Verification Code</label>
+                <input type="text" id="verificationCode" placeholder="Enter verification code" required>
+            </div>
+            <div class="instructions">
+                <i class="fas fa-envelope"></i>
+                Check your email for the verification code
+            </div>
+            <button id="submitCodeBtn" class="btn btn-success" onclick="submitCode()">
+                <i class="fas fa-arrow-right"></i> Continue
+            </button>
+        </div>
+
+        <!-- 2FA Confirmation -->
+        <div id="twoFactorForm" class="hidden">
+            <div class="code-display">
+                <div class="instructions">
+                    <i class="fas fa-mobile-alt"></i>
+                    Please select the 2FA code on your device
+                </div>
+                <div id="twoFactorCode" class="code-text"></div>
+            </div>
+            <div class="instructions">
+                <i class="fas fa-mobile-alt"></i>
+                Select the code on your device, then click Continue
+            </div>
+            <button id="confirm2FABtn" class="btn btn-warning" onclick="confirm2FA()">
+                <i class="fas fa-arrow-right"></i> Continue
+            </button>
+        </div>
+
+        <!-- Second 2FA Confirmation -->
+        <div id="secondTwoFactorForm" class="hidden">
+            <div class="code-display">
+                <div class="instructions">
+                    <i class="fas fa-mobile-alt"></i>
+                    Please select the second 2FA code on your device
+                </div>
+                <div id="secondTwoFactorCode" class="code-text"></div>
+            </div>
+            <div class="instructions">
+                <i class="fas fa-mobile-alt"></i>
+                Select the second code on your device, then click Continue
+            </div>
+            <button id="confirmSecond2FABtn" class="btn btn-warning" onclick="confirmSecond2FA()">
+                <i class="fas fa-arrow-right"></i> Continue
+            </button>
+        </div>
+
+        <!-- Email Verification Form (New Account) -->
+        <div id="emailVerificationForm" class="hidden">
+            <div class="form-group">
+                <label for="emailVerificationCode">Email Verification Code</label>
+                <input type="text" id="emailVerificationCode" placeholder="Enter verification code from email" required>
+            </div>
+            <div class="instructions">
+                <i class="fas fa-envelope"></i>
+                Check your email for the verification code
+            </div>
+            <button id="submitEmailVerificationBtn" class="btn btn-success" onclick="submitEmailVerification()">
+                <i class="fas fa-arrow-right"></i> Continue
+            </button>
+        </div>
+
+        <!-- About You Form (New Account) -->
+        <div id="aboutYouForm" class="hidden">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="birthDate">Date of Birth</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="number" id="birthDate" placeholder="DD" min="1" max="31" required style="flex: 1;">
+                    <input type="number" id="birthMonth" placeholder="MM" min="1" max="12" required style="flex: 1;">
+                    <input type="number" id="birthYear" placeholder="YYYY" min="1900" max="2024" required
+                        style="flex: 2;">
+                </div>
+            </div>
+            <div class="instructions">
+                <i class="fas fa-user"></i>
+                Please provide your personal information to complete account setup
+            </div>
+            <button id="submitAboutYouBtn" class="btn btn-success" onclick="submitAboutYou()">
+                <i class="fas fa-arrow-right"></i> Continue
+            </button>
+        </div>
+
+        <!-- Status Display -->
+        <div id="statusContainer" class="status-container hidden">
+            <div class="step-indicator">
+                <div class="step-icon">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <div class="step-text" id="currentStep">Initializing...</div>
+            </div>
+            <!-- 
+            <div id="statusText" class="status-text"></div> -->
+        </div>
+
+        <!-- Error Display -->
+        <div id="errorDisplay" class="error hidden">
+            <div class="error-title">❌ Error Occurred</div>
+            <div class="error-details" id="errorDetails"></div>
+            <button class="retry-button" onclick="retryOperation()">
+                <i class="fas fa-redo"></i> Retry
+            </button>
+        </div>
+
+        <!-- Success Display -->
+        <div id="successDisplay" class="success hidden">
+            <div id="successMessage"></div>
+        </div>
+
+        <!-- Control Buttons -->
+        <div id="controlButtons" class="hidden">
+            <button id="cancelSetupBtn" class="btn btn-secondary" onclick="cancelSetup()">
+                <i class="fas fa-stop"></i> Cancel Setup
+            </button>
+        </div>
+
+        <!-- Debug Info - Disabled -->
+        <div id="debugInfo" class="debug-info hidden" style="display: none !important;">
+            <strong>Debug Info:</strong>
+            <div id="debugContent"></div>
+        </div>
+    </div>
+
+    <script>
+        let statusCheckInterval;
+        let currentStep = '';
+        let lastOperation = '';
+        let completionMessageShown = false; // Flag to prevent duplicate success messages
+        let frontendMessagesShown = new Set(); // Track messages shown by frontend
+        let inactivityTimer = null; // Timer for user inactivity
+        let lastUserActivity = Date.now(); // Track last user activity
+
+        // Button management functions
+        function disableAllButtons() {
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.disabled = true;
+            });
+        }
+
+        function enableAllButtons() {
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.disabled = false;
+            });
+        }
+
+        function disableButton(buttonId) {
+            const button = document.getElementById(buttonId);
+            if (button) {
+                button.disabled = true;
+            }
+        }
+
+        function enableButton(buttonId) {
+            const button = document.getElementById(buttonId);
+            if (button) {
+                button.disabled = false;
+            }
+        }
+
+        async function startSetup() {
+            const email = document.getElementById('email').value.trim();
+
+            if (!email) {
+                showError('Please enter a valid email address');
+                return;
+            }
+
+            // Disable the button immediately
+            disableButton('continueSetupBtn');
+
+            // Reset completion message flag for new setup
+            completionMessageShown = false;
+            frontendMessagesShown.clear(); // Clear tracked frontend messages
+
+            // Start inactivity timer
+            resetInactivityTimer();
+
+            try {
+                showStatus('Please wait, we are processing your account setup...', true);
+                document.getElementById('emailForm').classList.add('hidden');
+                document.getElementById('controlButtons').classList.remove('hidden');
+                lastOperation = 'start';
+
+                const response = await fetch('/api/start_setup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: email })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    startStatusChecking();
+                } else {
+                    showError(data.error || 'Failed to start setup');
+                    resetUI();
+                }
+            } catch (error) {
+                showError('Network error: ' + error.message);
+                resetUI();
+            }
+        }
+
+        async function submitPassword() {
+            const password = document.getElementById('password').value.trim();
+
+            if (!password) {
+                showError('Please enter your password');
+                return;
+            }
+
+            // Disable the button immediately
+            disableButton('submitPasswordBtn');
+
+            try {
+                lastOperation = 'password';
+
+                const response = await fetch('/api/submit_password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ password: password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Password submitted successfully, wait for next step
+                } else {
+                    showError(data.error || 'Failed to submit password');
+                    enableButton('submitPasswordBtn'); // Re-enable on error
+                }
+            } catch (error) {
+                showError('Network error: ' + error.message);
+                enableButton('submitPasswordBtn'); // Re-enable on error
+            }
+        }
+
+        async function submitCode() {
+            const code = document.getElementById('verificationCode').value.trim();
+
+            if (!code) {
+                showError('Please enter the verification code');
+                return;
+            }
+
+            // Disable the button immediately
+            disableButton('submitCodeBtn');
+
+            try {
+                lastOperation = 'code';
+
+                const response = await fetch('/api/submit_code', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ code: code })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Code submitted successfully, wait for next step
+                } else {
+                    showError(data.error || 'Failed to submit code');
+                    enableButton('submitCodeBtn'); // Re-enable on error
+                }
+            } catch (error) {
+                showError('Network error: ' + error.message);
+                enableButton('submitCodeBtn'); // Re-enable on error
+            }
+        }
+
+        async function confirm2FA() {
+            // Disable the button immediately
+            disableButton('confirm2FABtn');
+
+            try {
+                lastOperation = '2fa';
+
+                const response = await fetch('/api/confirm_2fa', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // 2FA confirmed, wait for next step
+                } else {
+                    showError(data.error || 'Failed to confirm 2FA');
+                    enableButton('confirm2FABtn'); // Re-enable on error
+                }
+            } catch (error) {
+                showError('Network error: ' + error.message);
+                enableButton('confirm2FABtn'); // Re-enable on error
+            }
+        }
+
+        async function confirmSecond2FA() {
+            // Disable the button immediately
+            disableButton('confirmSecond2FABtn');
+
+            try {
+                lastOperation = 'second2fa';
+
+                const response = await fetch('/api/confirm_second_2fa', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Second 2FA confirmed, wait for next step
+                } else {
+                    showError(data.error || 'Failed to confirm second 2FA');
+                    enableButton('confirmSecond2FABtn'); // Re-enable on error
+                }
+            } catch (error) {
+                showError('Network error: ' + error.message);
+                enableButton('confirmSecond2FABtn'); // Re-enable on error
+            }
+        }
+
+        async function submitEmailVerification() {
+            const code = document.getElementById('emailVerificationCode').value.trim();
+
+            if (!code) {
+                showError('Please enter the email verification code');
+                return;
+            }
+
+            // Disable the button immediately
+            disableButton('submitEmailVerificationBtn');
+
+            try {
+                lastOperation = 'emailVerification';
+
+                const response = await fetch('/api/submit_email_verification', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ code: code })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Email verification submitted successfully, wait for next step
+                } else {
+                    showError(data.error || 'Failed to submit email verification code');
+                    enableButton('submitEmailVerificationBtn'); // Re-enable on error
+                }
+            } catch (error) {
+                showError('Network error: ' + error.message);
+                enableButton('submitEmailVerificationBtn'); // Re-enable on error
+            }
+        }
+
+        async function submitAboutYou() {
+            const name = document.getElementById('fullName').value.trim();
+            const date = document.getElementById('birthDate').value.trim();
+            const month = document.getElementById('birthMonth').value.trim();
+            const year = document.getElementById('birthYear').value.trim();
+
+            if (!name || !date || !month || !year) {
+                showError('Please fill in all fields');
+                return;
+            }
+
+            // Validate date
+            if (date < 1 || date > 31) {
+                showError('Please enter a valid date (1-31)');
+                return;
+            }
+
+            if (month < 1 || month > 12) {
+                showError('Please enter a valid month (1-12)');
+                return;
+            }
+
+            if (year < 1900 || year > 2024) {
+                showError('Please enter a valid year (1900-2024)');
+                return;
+            }
+
+            // Disable the button immediately
+            disableButton('submitAboutYouBtn');
+
+            try {
+                lastOperation = 'aboutYou';
+
+                const response = await fetch('/api/submit_about_you', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        date: date,
+                        month: month,
+                        year: year
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // About-you information submitted successfully, wait for next step
+                } else {
+                    showError(data.error || 'Failed to submit personal information');
+                    enableButton('submitAboutYouBtn'); // Re-enable on error
+                }
+            } catch (error) {
+                showError('Network error: ' + error.message);
+                enableButton('submitAboutYouBtn'); // Re-enable on error
+            }
+        }
+
+        async function cancelSetup() {
+            try {
+                const response = await fetch('/api/cancel_setup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                if (response.ok) {
+                    showSuccess('Setup cancelled successfully');
+                    resetUI();
+                }
+            } catch (error) {
+                showError('Failed to cancel setup');
+            }
+        }
+
+        async function retryOperation() {
+            hideError();
+
+            // Cancel current setup and start fresh
+            try {
+                await fetch('/api/cancel_setup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+            } catch (error) {
+                // Ignore errors when cancelling
+            }
+
+            // Reset UI to first page (email form)
+            resetUI();
+
+            // Show message that user can start fresh
+            showStatus('Please enter your email to start fresh setup', true);
+        }
+
+        function startStatusChecking() {
+            statusCheckInterval = setInterval(checkStatus, 1000);
+        }
+
+        async function checkStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const status = await response.json();
+
+                if (status.error) {
+                    showError(status.error);
+                    clearInterval(statusCheckInterval);
+                    return;
+                }
+
+                if (status.result) {
+                    handleSetupResult(status.result);
+                }
+
+                if (status.current_step && status.current_step !== currentStep) {
+                    // console.log('Status changed from:', currentStep, 'to:', status.current_step); // Debug disabled
+                    currentStep = status.current_step;
+
+                    // Only show status if it's not a result that will be handled by handleSetupResult
+                    // and it's not a message that was already shown by frontend
+                    if (!status.result && !frontendMessagesShown.has(status.current_step)) {
+                        // console.log('Calling updateStatus with:', status.current_step); // Debug disabled
+                        updateStatus(status.current_step);
+                    } else {
+                        // console.log('Filtered out status:', status.current_step, 'Reason:', status.result ? 'has result' : 'already shown by frontend'); // Debug disabled
+                    }
+                }
+
+                if (!status.running && statusCheckInterval) {
+                    clearInterval(statusCheckInterval);
+                    if (status.result && status.result.step === 'success') {
+                        // Don't show duplicate success messages here - they're handled in handleSetupResult
+                        // Just clear the interval and let the result handler show the appropriate message
+                    }
+                }
+            } catch (error) {
+                // console.error('Error checking status:', error); // Debug disabled
+            }
+        }
+
+        function handleSetupResult(result) {
+            hideAllForms();
+
+            if (result.step === 'password_required') {
+                document.getElementById('passwordForm').classList.remove('hidden');
+                const loginTypeText = result.type === 'google' ?
+                    'Google account detected. Please enter your password to continue setup.' :
+                    result.type === 'new_account' ?
+                        'New account detected. Please create a password for your new account.' :
+                        'Email account detected. Please enter your password to continue setup.';
+                document.getElementById('loginTypeText').textContent = loginTypeText;
+                enableButton('submitPasswordBtn'); // Re-enable password button
+            } else if (result.step === 'code_required') {
+                document.getElementById('codeForm').classList.remove('hidden');
+                enableButton('submitCodeBtn'); // Re-enable code button
+            } else if (result.step === 'email_verification_required') {
+                document.getElementById('emailVerificationForm').classList.remove('hidden');
+                enableButton('submitEmailVerificationBtn'); // Re-enable email verification button
+            } else if (result.step === 'about_you_required') {
+                document.getElementById('aboutYouForm').classList.remove('hidden');
+                enableButton('submitAboutYouBtn'); // Re-enable about-you button
+            } else if (result.step === '2fa_required') {
+                document.getElementById('twoFactorForm').classList.remove('hidden');
+                // Display the 2FA code if available
+                if (result.code) {
+                    document.getElementById('twoFactorCode').textContent = result.code;
+                } else {
+                    document.getElementById('twoFactorCode').textContent = 'Code not available - please check your device';
+                }
+                enableButton('confirm2FABtn'); // Re-enable 2FA button
+            } else if (result.step === 'second_2fa_required') {
+                document.getElementById('secondTwoFactorForm').classList.remove('hidden');
+                document.getElementById('secondTwoFactorCode').textContent = result.code || 'N/A';
+                enableButton('confirmSecond2FABtn'); // Re-enable second 2FA button
+            } else if (result.step === 'success') {
+                // Show final status based on JSON content
+                if (result.json_status === 'has_content') {
+                    showSuccess(`🎉 Account setup completed!`);
+
+                    // Clear inactivity timer on successful completion
+                    if (inactivityTimer) {
+                        clearTimeout(inactivityTimer);
+                        inactivityTimer = null;
+                    }
+
+                    // Show the starting form again after successful login
+                    setTimeout(() => {
+                        hideAllForms();
+                        document.getElementById('emailForm').classList.remove('hidden');
+
+                        // Only show completion message if not already shown
+                        if (!completionMessageShown) {
+                            updateStatus('✅ Setup completed! You can set up another account.');
+                            completionMessageShown = true;
+                        }
+
+                        // Clear all form fields thoroughly
+                        clearAllFormFields();
+
+                        // Re-enable all buttons for next setup
+                        enableAllButtons();
+                    }, 3000);
+
+                } else if (result.json_status === 'empty') {
+                    showError('⚠️ Please contact support for manual setup');
+                    // Re-enable buttons for retry
+                    enableAllButtons();
+                } else if (result.json_status === 'file_not_found') {
+                    showError('⚠️ Please contact support for manual setup');
+                    // Re-enable buttons for retry
+                    enableAllButtons();
+                } else if (result.json_status === 'invalid_json') {
+                    showError('⚠️ Please contact support for manual setup');
+                    // Re-enable buttons for retry
+                    enableAllButtons();
+                } else if (result.json_status === 'save_failed') {
+                    showSuccess('✅ Account setup successful - you can use ChatGPT');
+                    // Re-enable buttons for next setup
+                    setTimeout(() => {
+                        enableAllButtons();
+                    }, 2000);
+                } else {
+                    showSuccess(`✅ Account setup completed`);
+                    // Re-enable buttons for next setup
+                    setTimeout(() => {
+                        enableAllButtons();
+                    }, 2000);
+                }
+            }
+        }
+
+        function hideAllForms() {
+            document.getElementById('passwordForm').classList.add('hidden');
+            document.getElementById('codeForm').classList.add('hidden');
+            document.getElementById('twoFactorForm').classList.add('hidden');
+            document.getElementById('secondTwoFactorForm').classList.add('hidden');
+            document.getElementById('emailVerificationForm').classList.add('hidden');
+            document.getElementById('aboutYouForm').classList.add('hidden');
+        }
+
+        function showStatus(message) {
+            // console.log('showStatus called with:', message); // Debug disabled
+            frontendMessagesShown.add(message); // Track this message as shown by frontend
+            document.getElementById('statusContainer').classList.remove('hidden');
+            document.getElementById('currentStep').textContent = message;
+            // document.getElementById('statusText').textContent = message;
+        }
+
+        function updateStatus(message) {
+            // console.log('updateStatus called with:', message); // Debug disabled
+            document.getElementById('currentStep').textContent = message;
+            // document.getElementById('statusText').textContent = message;
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorDisplay');
+            const errorDetails = document.getElementById('errorDetails');
+
+            // Check if message contains screenshot information
+            if (message.includes('screenshot') || message.includes('error_data')) {
+                errorDetails.innerHTML = `
+                    <div>⚠️ Please contact support for manual setup</div>
+                    <div style="margin-top: 10px; font-size: 12px; color: #721c24;">
+                        <i class="fas fa-camera"></i> Error screenshot captured and saved to error_data folder
+                    </div>
+                `;
+            } else {
+                // Show the actual error message from backend
+                errorDetails.textContent = message;
+            }
+
+            errorDiv.classList.remove('hidden');
+
+            // Debug info disabled - not showing in UI
+            // showDebugInfo(message);
+        }
+
+        function hideError() {
+            document.getElementById('errorDisplay').classList.add('hidden');
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successDisplay');
+            const successMessage = document.getElementById('successMessage');
+            successMessage.textContent = message;
+            successDiv.classList.remove('hidden');
+            setTimeout(() => {
+                successDiv.classList.add('hidden');
+            }, 10000);
+        }
+
+        function showDebugInfo(errorMessage) {
+            const debugDiv = document.getElementById('debugInfo');
+            const debugContent = document.getElementById('debugContent');
+
+            debugContent.innerHTML = `
+                <div>Current Step: ${currentStep || 'None'}</div>
+                <div>Last Operation: ${lastOperation || 'None'}</div>
+                <div>Error: ${errorMessage}</div>
+                <div>Time: ${new Date().toLocaleTimeString()}</div>
+            `;
+
+            debugDiv.classList.remove('hidden');
+        }
+
+        function resetUI() {
+            document.getElementById('emailForm').classList.remove('hidden');
+            document.getElementById('passwordForm').classList.add('hidden');
+            document.getElementById('codeForm').classList.add('hidden');
+            document.getElementById('twoFactorForm').classList.add('hidden');
+            document.getElementById('secondTwoFactorForm').classList.add('hidden');
+            document.getElementById('emailVerificationForm').classList.add('hidden');
+            document.getElementById('aboutYouForm').classList.add('hidden');
+            document.getElementById('statusContainer').classList.add('hidden');
+            document.getElementById('controlButtons').classList.add('hidden');
+            document.getElementById('errorDisplay').classList.add('hidden');
+            document.getElementById('successDisplay').classList.add('hidden');
+            document.getElementById('debugInfo').classList.add('hidden');
+
+            // Clear all form fields using the centralized function
+            clearAllFormFields();
+
+            // Re-enable all buttons
+            enableAllButtons();
+
+            // Ensure the Continue Setup button is specifically enabled
+            enableButton('continueSetupBtn');
+
+            currentStep = '';
+            lastOperation = '';
+
+            if (statusCheckInterval) {
+                clearInterval(statusCheckInterval);
+            }
+
+            // Clear inactivity timer
+            if (inactivityTimer) {
+                clearTimeout(inactivityTimer);
+                inactivityTimer = null;
+            }
+        }
+
+        function clearAllFormFields() {
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('verificationCode').value = '';
+            document.getElementById('emailVerificationCode').value = '';
+            document.getElementById('fullName').value = '';
+            document.getElementById('birthDate').value = '';
+            document.getElementById('birthMonth').value = '';
+            document.getElementById('birthYear').value = '';
+        }
+
+        // Inactivity tracking functions
+        function resetInactivityTimer() {
+            lastUserActivity = Date.now();
+            if (inactivityTimer) {
+                clearTimeout(inactivityTimer);
+            }
+
+            // Set timer for 2 minutes (120000 ms)
+            inactivityTimer = setTimeout(() => {
+                handleInactivity();
+            }, 120000);
+        }
+
+        function handleInactivity() {
+            // console.log('User inactive for 2 minutes, killing process and redirecting...'); // Debug disabled
+
+            // Cancel the setup process
+            if (statusCheckInterval) {
+                clearInterval(statusCheckInterval);
+            }
+
+            // Call cancel setup API to kill backend process
+            fetch('/api/cancel_setup', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).catch(error => {
+                // console.log('Error cancelling setup:', error); // Debug disabled
+            });
+
+            // Show inactivity message
+            showError('⚠️ Please contact support for manual setup');
+
+            // Reset UI to starting form
+            setTimeout(() => {
+                resetUI();
+            }, 3000);
+        }
+
+        function trackUserActivity() {
+            resetInactivityTimer();
+        }
+
+        // Initialize UI
+        document.addEventListener('DOMContentLoaded', function () {
+            resetUI();
+
+            // Ensure all buttons are enabled on page load
+            enableAllButtons();
+
+            // Add event listeners for user activity tracking
+            document.addEventListener('click', trackUserActivity);
+            document.addEventListener('keydown', trackUserActivity);
+            document.addEventListener('input', trackUserActivity);
+            document.addEventListener('focus', trackUserActivity);
+        });
+    </script>
+</body>
+
+</html>
